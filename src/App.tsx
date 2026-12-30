@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent }
 import { CalculatorView, type PriceFetchStatus } from './components/CalculatorView';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { FeedbackView } from './components/FeedbackView';
+import { OfflineIndicator } from './components/OfflineIndicator';
+import { PWAInstallButton } from './components/PWAInstallButton';
 import { QuestionsView } from './components/QuestionsView';
 import { UtilityBar } from './components/UtilityBar';
 import { TRANSLATIONS, type LanguageCode } from './data/translations';
@@ -240,13 +242,16 @@ export default function App() {
 
         {/* 2. Page Header & Full-Width Pill Tab Bar */}
         <header className="flex flex-col gap-gutter-md">
-          <div className="flex flex-col gap-gutter-xs">
-            <h1 className="font-headline text-headline-lg text-primary dark:text-dark-primary text-balance">
-              {t.pageTitle}
-            </h1>
-            <p className="text-body-md text-on-surface-muted dark:text-dark-on-surface-muted text-pretty">
-              {t.pageSubtitle}
-            </p>
+          <div className="flex items-start justify-between gap-gutter-sm">
+            <div className="flex flex-col gap-gutter-xs min-w-0">
+              <h1 className="font-headline text-headline-lg text-primary dark:text-dark-primary text-balance">
+                {t.pageTitle}
+              </h1>
+              <p className="text-body-md text-on-surface-muted dark:text-dark-on-surface-muted text-pretty">
+                {t.pageSubtitle}
+              </p>
+            </div>
+            <PWAInstallButton />
           </div>
 
           <div className="w-full">
@@ -338,6 +343,7 @@ export default function App() {
           )}
         </main>
       </div>
+      <OfflineIndicator />
     </div>
     </ErrorBoundary>
   );

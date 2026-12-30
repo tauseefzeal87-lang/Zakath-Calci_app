@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Zakath Calculator">
+  <rect width="128" height="128" rx="28" fill="#0B5D4B" />
+  <!-- Crescent moon -->
+  <path
+    d="M72 28C51.6 28 35 44.6 35 65C35 85.4 51.6 102 72 102C83.1 102 93.1 97.1 99.9 89.3C94.9 92.2 89.1 93.8 82.9 93.8C64.2 93.8 49 78.6 49 59.9C49 46.7 56.6 35.3 67.6 29.7C69 29 70.5 28.4 72 28Z"
+    fill="#FFC53D"
+  />
+  <!-- Geometric eight-point star -->
+  <g transform="translate(73 56)" fill="none" stroke="#FFC53D" stroke-width="4.5" stroke-linejoin="round">
+    <rect x="-12" y="-12" width="24" height="24" />
+    <rect x="-12" y="-12" width="24" height="24" transform="rotate(45)" />
+  </g>
+  <!-- Small coin emblem -->
+  <circle cx="64" cy="94" r="9.5" fill="#0B5D4B" stroke="#FFC53D" stroke-width="3.5" />
+  <circle cx="64" cy="94" r="4" fill="#FFC53D" />
+</svg>
