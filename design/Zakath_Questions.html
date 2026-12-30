@@ -1,0 +1,442 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Questions — Zakath Calculator (Hanafi Jurisprudence)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d0d6bb7a898f2dfc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B5D4B',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#00382C',
+        'primary-container': '#E9F3ED',
+        'on-primary-container': '#002018',
+        'highlight': '#FFC53D',
+        'on-highlight': '#2A1D00',
+        'surface': '#EEF5F1',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F7FEFA',
+        'on-surface': '#10241F',
+        'on-surface-muted': '#4C625B',
+        'outline': '#CBDCD4',
+        'outline-focus': '#0B5D4B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'dark-surface': '#0D1B17',
+        'dark-surface-card': '#142721',
+        'dark-surface-subtle': '#19312A',
+        'dark-primary': '#5FD6B4',
+        'dark-on-primary': '#0D1B17',
+        'dark-primary-hover': '#7CE2C4',
+        'dark-primary-container': '#1B3B31',
+        'dark-on-surface': '#ECF7F3',
+        'dark-on-surface-muted': '#9EB9AF',
+        'dark-outline': '#254339',
+      },
+      borderRadius: {
+        'DEFAULT': '10px',
+        'input': '10px',
+        'highlight': '12px',
+        'accordion': '14px',
+        'card': '18px',
+        'pill': '99px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html.larger-text { font-size: 18px; }
+    html.larger-text .text-body-sm { font-size: 15px; line-height: 22px; }
+    html.larger-text .text-body-md { font-size: 17px; line-height: 25px; }
+    html.larger-text .text-label-lg { font-size: 17px; line-height: 24px; }
+    html.larger-text .text-label-sm { font-size: 15px; line-height: 21px; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full bg-surface py-gutter-lg px-gutter-md sm:px-gutter-lg">
+    <div class="max-w-[992px] mx-auto flex flex-col gap-gutter-lg">
+
+      <!-- 1. Top Utility Bar (right-aligned) -->
+      <div class="flex flex-wrap items-center justify-end gap-gutter-sm" role="region" aria-label="Display and language preferences">
+        <!-- COMPONENT: button-utility-pill -->
+        <button id="larger-text-toggle" data-component-id="button-utility-pill" data-component-type="button" data-component-variant="secondary" type="button" aria-pressed="false" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded-pill bg-surface-card text-on-surface border border-outline font-label hover:bg-primary-container hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline-focus transition-colors duration-state-change ease-state-change">
+          <span id="larger-text-label" data-design-text-token="label-sm" class="text-label-sm">A+ Larger text</span>
+        </button>
+
+        <!-- COMPONENT: select-pill -->
+        <div data-component-id="select-pill" data-component-type="select" data-component-variant="native" class="inline-flex items-center">
+          <label for="language-select" class="sr-only">Language</label>
+          <select id="language-select" aria-label="Language" class="min-h-[36px] rounded-pill border border-outline bg-surface-card text-on-surface text-label-sm font-label ps-gutter-md pe-8 py-gutter-xs focus:border-outline-focus focus:ring-2 focus:ring-outline-focus/20 focus:outline-none transition-colors duration-state-change">
+            <option value="en" selected>English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="ur">اردو (Urdu)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="gu">ગુજરાતી (Gujarati)</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            <option value="ml">മലയാളം (Malayalam)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 2. Page Header & Full-Width Pill Tab Bar -->
+      <header class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="page-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary text-balance">
+            Zakath Calculator
+          </h1>
+          <p id="page-subtitle" data-design-text-token="body-md" class="text-body-md text-on-surface-muted text-pretty">
+            Work out your zakat simply, following Hanafi rules.
+          </p>
+        </div>
+
+        <!-- COMPONENT: tabs-horizontal -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+          <div role="tablist" aria-label="Zakath Calculator views" class="grid grid-cols-2 gap-gutter-sm w-full">
+            <a role="tab" id="tab-calculator" href="../zakath-calculator/ZakathCalculator.html" aria-selected="false" tabindex="-1" class="inline-flex items-center justify-center w-full min-h-[44px] px-gutter-lg py-gutter-sm rounded-pill bg-surface-card text-on-surface border border-outline font-label text-center hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline-focus focus-visible:ring-offset-2 transition-colors duration-state-change">
+              <span id="tab-calculator-label" data-design-text-token="label-lg" class="text-label-lg">Calculator</span>
+            </a>
+            <button role="tab" id="tab-questions" aria-selected="true" aria-controls="panel-questions" tabindex="0" type="button" class="w-full min-h-[44px] px-gutter-lg py-gutter-sm rounded-pill bg-primary text-on-primary font-label text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline-focus focus-visible:ring-offset-2 transition-colors duration-state-change">
+              <span id="tab-questions-label" data-design-text-token="label-lg" class="text-label-lg">Questions</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- 3. Main Content Grid (62% Accordion FAQs / 38% Who Can Receive Zakat?) -->
+      <main role="tabpanel" id="panel-questions" aria-labelledby="tab-questions" class="grid grid-cols-1 lg:grid-cols-[62fr_38fr] gap-gutter-lg items-start">
+        <!-- LEFT COLUMN: Expandable Accordion Cards (14px radius) -->
+        <section aria-label="Hanafi Zakat FAQs" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs px-gutter-xs">
+            <h2 id="faq-section-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">
+              Common Hanafi Zakat questions
+            </h2>
+            <p id="faq-section-subtitle" data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">
+              Clear answers on Nisab, gold jewellery, resale plots, intention, and loan installments.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm" id="faq-accordion-list">
+            <!-- FAQ 1: Nisab (Expanded by default) -->
+            <article data-component-id="accordion-item" data-component-type="accordion" data-component-variant="card" class="bg-surface-card border border-outline rounded-accordion overflow-hidden transition-colors duration-state-change">
+              <h3>
+                <button type="button" aria-expanded="true" aria-controls="faq-body-nisab" class="accordion-trigger w-full flex items-center justify-between gap-gutter-md p-gutter-md text-start hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-outline-focus transition-colors duration-state-change">
+                  <span class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-primary-container text-primary text-label-sm shrink-0">Nisab</span>
+                    <span data-design-text-token="title-md" class="text-title-md text-on-surface">Why is Nisab based on 612.36 g of silver?</span>
+                  </span>
+                  <span class="material-symbols-outlined text-primary text-[22px] shrink-0 transition-transform duration-state-change rotate-180" aria-hidden="true">expand_more</span>
+                </button>
+              </h3>
+              <div id="faq-body-nisab" class="accordion-panel px-gutter-md pb-gutter-md pt-gutter-xs border-t border-outline">
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted text-pretty">
+                  In Hanafi jurisprudence, when you own a mix of cash, gold, silver, or business stock, you use the lower silver Nisab threshold (52.5 tolas, or 612.36 grams of silver). Because silver is much more affordable than gold, this allows more people to fulfill Zakat and directly benefits more families in need.
+                </p>
+              </div>
+            </article>
+
+            <!-- FAQ 2: Jewellery -->
+            <article data-component-id="accordion-item" data-component-type="accordion" data-component-variant="card" class="bg-surface-card border border-outline rounded-accordion overflow-hidden transition-colors duration-state-change">
+              <h3>
+                <button type="button" aria-expanded="false" aria-controls="faq-body-jewellery" class="accordion-trigger w-full flex items-center justify-between gap-gutter-md p-gutter-md text-start hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-outline-focus transition-colors duration-state-change">
+                  <span class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-primary-container text-primary text-label-sm shrink-0">Jewellery</span>
+                    <span data-design-text-token="title-md" class="text-title-md text-on-surface">Is Zakat due on everyday gold and silver jewellery?</span>
+                  </span>
+                  <span class="material-symbols-outlined text-primary text-[22px] shrink-0 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+                </button>
+              </h3>
+              <div id="faq-body-jewellery" class="accordion-panel px-gutter-md pb-gutter-md pt-gutter-xs border-t border-outline" hidden>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted text-pretty">
+                  Yes. Under Hanafi rules, Zakat is obligatory on all gold and silver jewellery—whether worn daily, kept for weddings, or stored in a locker. Weigh only the metal content (excluding stones or pearls) and select its purity (24K, 22K, or 18K) in the calculator.
+                </p>
+              </div>
+            </article>
+
+            <!-- FAQ 3: Plots -->
+            <article data-component-id="accordion-item" data-component-type="accordion" data-component-variant="card" class="bg-surface-card border border-outline rounded-accordion overflow-hidden transition-colors duration-state-change">
+              <h3>
+                <button type="button" aria-expanded="false" aria-controls="faq-body-plots" class="accordion-trigger w-full flex items-center justify-between gap-gutter-md p-gutter-md text-start hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-outline-focus transition-colors duration-state-change">
+                  <span class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-primary-container text-primary text-label-sm shrink-0">Plots</span>
+                    <span data-design-text-token="title-md" class="text-title-md text-on-surface">Do I pay Zakat on land, plots, or flats?</span>
+                  </span>
+                  <span class="material-symbols-outlined text-primary text-[22px] shrink-0 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+                </button>
+              </h3>
+              <div id="faq-body-plots" class="accordion-panel px-gutter-md pb-gutter-md pt-gutter-xs border-t border-outline" hidden>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted text-pretty">
+                  Only if you bought the plot or property with the clear intention of reselling it for profit—in which case Zakat (2.5%) applies to its current market value. Your own home, family residence, or a rental flat held for monthly rent has no Zakat on the property value itself (only on saved rental income).
+                </p>
+              </div>
+            </article>
+
+            <!-- FAQ 4: Intention -->
+            <article data-component-id="accordion-item" data-component-type="accordion" data-component-variant="card" class="bg-surface-card border border-outline rounded-accordion overflow-hidden transition-colors duration-state-change">
+              <h3>
+                <button type="button" aria-expanded="false" aria-controls="faq-body-intention" class="accordion-trigger w-full flex items-center justify-between gap-gutter-md p-gutter-md text-start hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-outline-focus transition-colors duration-state-change">
+                  <span class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-primary-container text-primary text-label-sm shrink-0">Intention</span>
+                    <span data-design-text-token="title-md" class="text-title-md text-on-surface">How does intention (Niyyah) work when giving Zakat?</span>
+                  </span>
+                  <span class="material-symbols-outlined text-primary text-[22px] shrink-0 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+                </button>
+              </h3>
+              <div id="faq-body-intention" class="accordion-panel px-gutter-md pb-gutter-md pt-gutter-xs border-t border-outline" hidden>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted text-pretty">
+                  Zakat requires a silent intention in the heart—either when setting the money aside or when handing it to an eligible recipient—that this payment is your obligatory Zakat. You do not need to tell the recipient it is Zakat; giving it respectfully as a gift or support is encouraged.
+                </p>
+              </div>
+            </article>
+
+            <!-- FAQ 5: Installments -->
+            <article data-component-id="accordion-item" data-component-type="accordion" data-component-variant="card" class="bg-surface-card border border-outline rounded-accordion overflow-hidden transition-colors duration-state-change">
+              <h3>
+                <button type="button" aria-expanded="false" aria-controls="faq-body-installments" class="accordion-trigger w-full flex items-center justify-between gap-gutter-md p-gutter-md text-start hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-outline-focus transition-colors duration-state-change">
+                  <span class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-primary-container text-primary text-label-sm shrink-0">Installments</span>
+                    <span data-design-text-token="title-md" class="text-title-md text-on-surface">Can I deduct plot EMIs, loans, or committee installments?</span>
+                  </span>
+                  <span class="material-symbols-outlined text-primary text-[22px] shrink-0 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+                </button>
+              </h3>
+              <div id="faq-body-installments" class="accordion-panel px-gutter-md pb-gutter-md pt-gutter-xs border-t border-outline" hidden>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted text-pretty">
+                  Yes, you may deduct short-term personal debts, unpaid bills, and the installments of a plot or chit/committee fund that are due within the current lunar year. For multi-year loans, do not subtract the entire remaining principal at once—deduct only the current year&#39;s due installments.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- RIGHT COLUMN: Sticky Quick-Reference Card ("Who Can Receive Zakat?") -->
+        <aside class="lg:sticky lg:top-gutter-lg" aria-label="Zakat recipient eligibility guide">
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-card border border-outline rounded-card p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-col gap-gutter-xs">
+              <h2 id="recipients-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">
+                Who Can Receive Zakat?
+              </h2>
+              <p id="recipients-subtitle" data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">
+                Quick Hanafi reference for family and relatives.
+              </p>
+            </header>
+
+            <!-- Eligible Relatives -->
+            <div class="bg-primary-container rounded-highlight p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <h3 data-design-text-token="label-lg" class="text-label-lg text-on-primary-container">
+                  Eligible relatives
+                </h3>
+              </div>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">
+                If they are Muslim and own less than the Nisab limit:
+              </p>
+              <ul class="flex flex-col gap-gutter-xs ps-gutter-xs">
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary text-[16px]" aria-hidden="true">check</span>
+                  <span data-design-text-token="body-md" class="text-body-md text-on-surface">Siblings (brothers &amp; sisters)</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary text-[16px]" aria-hidden="true">check</span>
+                  <span data-design-text-token="body-md" class="text-body-md text-on-surface">Cousins, aunts &amp; uncles</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary text-[16px]" aria-hidden="true">check</span>
+                  <span data-design-text-token="body-md" class="text-body-md text-on-surface">In-laws (son/daughter-in-law)</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Not Eligible -->
+            <div class="bg-surface-subtle border border-outline rounded-highlight p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-error text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">cancel</span>
+                <h3 data-design-text-token="label-lg" class="text-label-lg text-on-surface">
+                  Not Eligible
+                </h3>
+              </div>
+              <ul class="flex flex-col gap-gutter-xs ps-gutter-xs">
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-error text-[16px]" aria-hidden="true">close</span>
+                  <span data-design-text-token="body-md" class="text-body-md text-on-surface">Parents &amp; grandparents</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-error text-[16px]" aria-hidden="true">close</span>
+                  <span data-design-text-token="body-md" class="text-body-md text-on-surface">Children &amp; grandchildren</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-error text-[16px]" aria-hidden="true">close</span>
+                  <span data-design-text-token="body-md" class="text-body-md text-on-surface">Spouse (husband or wife)</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-error text-[16px]" aria-hidden="true">close</span>
+                  <span data-design-text-token="body-md" class="text-body-md text-on-surface">Syeds (descendants of the Prophet ﷺ)</span>
+                </li>
+              </ul>
+            </div>
+
+            <footer class="pt-gutter-xs border-t border-outline">
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted text-pretty">
+                Zakat must be given as direct ownership (Tamlik) to an eligible person, not for mosque construction or general public works.
+              </p>
+            </footer>
+          </article>
+        </aside>
+      </main>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Accordion expand / collapse behavior
+      const triggers = document.querySelectorAll('.accordion-trigger');
+      triggers.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+          const panelId = btn.getAttribute('aria-controls');
+          const panel = document.getElementById(panelId);
+          const icon = btn.querySelector('.material-symbols-outlined');
+
+          btn.setAttribute('aria-expanded', String(!isExpanded));
+          if (panel) {
+            if (isExpanded) {
+              panel.setAttribute('hidden', '');
+            } else {
+              panel.removeAttribute('hidden');
+            }
+          }
+          if (icon) {
+            icon.classList.toggle('rotate-180', !isExpanded);
+          }
+        });
+      });
+
+      // Larger text accessibility toggle
+      const largerTextBtn = document.getElementById('larger-text-toggle');
+      largerTextBtn.addEventListener('click', function () {
+        const isPressed = largerTextBtn.getAttribute('aria-pressed') === 'true';
+        const next = !isPressed;
+        largerTextBtn.setAttribute('aria-pressed', String(next));
+        document.documentElement.classList.toggle('larger-text', next);
+        largerTextBtn.classList.toggle('bg-primary', next);
+        largerTextBtn.classList.toggle('text-on-primary', next);
+        largerTextBtn.classList.toggle('border-primary', next);
+        largerTextBtn.classList.toggle('bg-surface-card', !next);
+        largerTextBtn.classList.toggle('text-on-surface', !next);
+        largerTextBtn.classList.toggle('border-outline', !next);
+      });
+
+      // Multi-language switcher (including RTL Urdu)
+      const translations = {
+        en: {
+          dir: 'ltr',
+          title: 'Zakath Calculator',
+          subtitle: 'Work out your zakat simply, following Hanafi rules.',
+          tabCalc: 'Calculator',
+          tabQ: 'Questions',
+          faqTitle: 'Common Hanafi Zakat questions',
+          recipientsTitle: 'Who Can Receive Zakat?'
+        },
+        hi: {
+          dir: 'ltr',
+          title: 'ज़कात कैलकुलेटर',
+          subtitle: 'हनफ़ी नियमों के अनुसार अपनी ज़कात आसानी से निकालें।',
+          tabCalc: 'कैलकुलेटर',
+          tabQ: 'सवाल-जवाब',
+          faqTitle: 'हनफ़ी ज़कात के आम सवाल',
+          recipientsTitle: 'ज़कात किसे दी जा सकती है?'
+        },
+        ur: {
+          dir: 'rtl',
+          title: 'زکوٰۃ کیلکولیٹر',
+          subtitle: 'حنفی فقہ کے مطابق اپنی زکوٰۃ آسانی سے معلوم کریں۔',
+          tabCalc: 'کیلکولیٹر',
+          tabQ: 'سوالات',
+          faqTitle: 'حنفی زکوٰۃ کے عام سوالات',
+          recipientsTitle: 'زکوٰۃ کن لوگوں کو دی جا سکتی ہے؟'
+        }
+      };
+
+      const langSelect = document.getElementById('language-select');
+      langSelect.addEventListener('change', function () {
+        const code = langSelect.value;
+        const t = translations[code] || translations.en;
+        document.documentElement.setAttribute('lang', code);
+        document.documentElement.setAttribute('dir', t.dir);
+        document.getElementById('page-title').textContent = t.title;
+        document.getElementById('page-subtitle').textContent = t.subtitle;
+        document.getElementById('tab-calculator-label').textContent = t.tabCalc;
+        document.getElementById('tab-questions-label').textContent = t.tabQ;
+        document.getElementById('faq-section-title').textContent = t.faqTitle;
+        document.getElementById('recipients-title').textContent = t.recipientsTitle;
+      });
+    })();
+  </script>
+
+
+</body></html>

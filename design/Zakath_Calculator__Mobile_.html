@@ -1,0 +1,384 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zakath Calculator (Mobile) — Hanafi Jurisprudence (INR)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d0d6bb7a898f2dfc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B5D4B',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#00382C',
+        'primary-container': '#E9F3ED',
+        'on-primary-container': '#002018',
+        'highlight': '#FFC53D',
+        'on-highlight': '#2A1D00',
+        'surface': '#EEF5F1',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F7FEFA',
+        'on-surface': '#10241F',
+        'on-surface-muted': '#4C625B',
+        'outline': '#CBDCD4',
+        'outline-focus': '#0B5D4B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'dark-surface': '#0D1B17',
+        'dark-surface-card': '#142721',
+        'dark-surface-subtle': '#19312A',
+        'dark-primary': '#5FD6B4',
+        'dark-on-primary': '#0D1B17',
+        'dark-primary-hover': '#7CE2C4',
+        'dark-primary-container': '#1B3B31',
+        'dark-on-surface': '#ECF7F3',
+        'dark-on-surface-muted': '#9EB9AF',
+        'dark-outline': '#254339',
+      },
+      borderRadius: {
+        'DEFAULT': '10px',
+        'input': '10px',
+        'highlight': '12px',
+        'accordion': '14px',
+        'card': '18px',
+        'pill': '99px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html.larger-text { font-size: 18px; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] { -moz-appearance: textfield; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full bg-surface py-gutter-md px-gutter-md">
+    <div class="max-w-[390px] mx-auto flex flex-col gap-gutter-md">
+
+      <!-- 1. Top Utility Bar -->
+      <div class="flex items-center justify-end gap-gutter-sm" role="region" aria-label="Display and language preferences">
+        <button id="larger-text-toggle" data-component-id="button-utility-pill" data-component-type="button" data-component-variant="secondary" type="button" aria-pressed="false" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-[36px] rounded-pill bg-surface-card text-on-surface border border-outline font-label hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline-focus transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="text-label-sm">A+ Larger text</span>
+        </button>
+
+        <div data-component-id="select-pill" data-component-type="select" data-component-variant="native" class="inline-flex items-center">
+          <label for="language-select" class="sr-only">Language</label>
+          <select id="language-select" aria-label="Language" class="min-h-[36px] rounded-pill border border-outline bg-surface-card text-on-surface text-label-sm font-label ps-gutter-md pe-8 py-gutter-xs focus:border-outline-focus focus:ring-2 focus:ring-outline-focus/20 focus:outline-none transition-colors duration-state-change">
+            <option value="en" selected>English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="ur">اردو</option>
+            <option value="bn">বাংলা</option>
+            <option value="te">తెలుగు</option>
+            <option value="mr">मराठी</option>
+            <option value="ta">தமிழ்</option>
+            <option value="gu">ગુજરાતી</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="ml">മലയാളം</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 2. Page Header & 3-Tab Pill Bar -->
+      <header class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="page-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary text-balance">
+            Zakath Calculator
+          </h1>
+          <p id="page-subtitle" data-design-text-token="body-md" class="text-body-md text-on-surface-muted text-pretty">
+            Work out your zakat simply, following Hanafi rules.
+          </p>
+        </div>
+
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+          <div role="tablist" aria-label="Zakath Calculator views" class="grid grid-cols-2 gap-gutter-sm w-full">
+            <button role="tab" id="tab-calculator" aria-selected="true" tabindex="0" type="button" class="w-full min-h-[40px] px-gutter-sm py-gutter-xs rounded-pill bg-primary text-on-primary font-label text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline-focus transition-colors duration-state-change">
+              <span data-design-text-token="label-sm" class="text-label-sm">Calculator</span>
+            </button>
+            <a role="tab" id="tab-questions" href="../zakath-questions/ZakathQuestions.html" aria-selected="false" tabindex="-1" class="inline-flex items-center justify-center w-full min-h-[40px] px-gutter-sm py-gutter-xs rounded-pill bg-surface-card text-on-surface border border-outline font-label text-center hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline-focus transition-colors duration-state-change">
+              <span data-design-text-token="label-sm" class="text-label-sm">Questions</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- 3. Single-Column Stacked Content -->
+      <main class="flex flex-col gap-gutter-md">
+
+        <!-- Summary Highlight Card at Top of Mobile Flow for Instant Glanceability -->
+        <article data-component-id="card-summary" data-component-type="card" data-component-variant="outlined" class="bg-surface-card border border-outline rounded-card p-gutter-md flex flex-col gap-gutter-md">
+          <div class="bg-highlight text-on-highlight rounded-highlight p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="text-label-sm text-on-highlight">
+              Zakat due (2.5%), if held for one lunar year
+            </span>
+            <div id="zakat-due-amount" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-highlight tabular-nums" aria-live="polite">
+              ₹18,750
+            </div>
+          </div>
+
+          <dl class="flex flex-col divide-y divide-outline">
+            <div class="flex items-center justify-between gap-gutter-sm py-gutter-xs">
+              <dt data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Total assets</dt>
+              <dd id="summary-total-assets" data-design-text-token="label-sm" class="text-label-sm text-on-surface tabular-nums">₹8,50,000</dd>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm py-gutter-xs">
+              <dt data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Debts</dt>
+              <dd id="summary-debts" data-design-text-token="label-sm" class="text-label-sm text-on-surface tabular-nums">₹1,00,000</dd>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm py-gutter-xs">
+              <dt data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Net wealth</dt>
+              <dd id="summary-net-wealth" data-design-text-token="label-sm" class="text-label-sm text-on-surface tabular-nums">₹7,50,000</dd>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm py-gutter-xs">
+              <dt data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Nisab (612.36 g silver)</dt>
+              <dd id="summary-nisab" data-design-text-token="label-sm" class="text-label-sm text-on-surface tabular-nums">₹58,174</dd>
+            </div>
+          </dl>
+        </article>
+
+        <!-- Card 1: Today's prices -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-card border border-outline rounded-card p-gutter-md flex flex-col gap-gutter-md">
+          <header class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Today&#39;s prices</h2>
+            <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Current city rates per gram in INR.</p>
+          </header>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="gold-price" data-design-text-token="label-sm" class="text-label-sm text-on-surface">Gold (24K)</label>
+              <div class="relative flex items-center">
+                <input id="gold-price" type="number" inputmode="decimal" min="0" value="7500" class="w-full min-h-[44px] rounded-input border border-outline bg-surface-card text-on-surface text-body-md tabular-nums pe-12 ps-gutter-sm py-gutter-sm focus:border-outline-focus focus:ring-2 focus:ring-outline-focus/20 focus:outline-none">
+                <span data-design-text-token="label-sm" class="pointer-events-none absolute end-gutter-sm text-label-sm text-on-surface-muted">₹ / g</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="silver-price" data-design-text-token="label-sm" class="text-label-sm text-on-surface">Silver</label>
+              <div class="relative flex items-center">
+                <input id="silver-price" type="number" inputmode="decimal" min="0" value="95" class="w-full min-h-[44px] rounded-input border border-outline bg-surface-card text-on-surface text-body-md tabular-nums pe-12 ps-gutter-sm py-gutter-sm focus:border-outline-focus focus:ring-2 focus:ring-outline-focus/20 focus:outline-none">
+                <span data-design-text-token="label-sm" class="pointer-events-none absolute end-gutter-sm text-label-sm text-on-surface-muted">₹ / g</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: What you own -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-card border border-outline rounded-card p-gutter-md flex flex-col gap-gutter-md">
+          <header class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">What you own</h2>
+            <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Include all zakatable assets held today.</p>
+          </header>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="cash-balance" data-design-text-token="label-lg" class="text-label-lg text-on-surface">Cash and bank balance (₹)</label>
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Savings, FDs, and cash at home</span>
+              <div class="relative flex items-center">
+                <input id="cash-balance" type="number" inputmode="decimal" min="0" value="450000" class="w-full min-h-[44px] rounded-input border border-outline bg-surface-card text-on-surface text-body-md tabular-nums pe-10 ps-gutter-md py-gutter-sm focus:border-outline-focus focus:ring-2 focus:ring-outline-focus/20 focus:outline-none">
+                <span data-design-text-token="label-sm" class="pointer-events-none absolute end-gutter-md text-label-sm text-on-surface-muted">₹</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-[1fr_110px] gap-gutter-sm items-end">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="gold-grams" data-design-text-token="label-lg" class="text-label-lg text-on-surface">Gold (grams)</label>
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Jewellery, coins, or bars</span>
+                <div class="relative flex items-center">
+                  <input id="gold-grams" type="number" inputmode="decimal" min="0" step="0.1" value="32" class="w-full min-h-[44px] rounded-input border border-outline bg-surface-card text-on-surface text-body-md tabular-nums pe-8 ps-gutter-md py-gutter-sm focus:border-outline-focus focus:ring-2 focus:ring-outline-focus/20 focus:outline-none">
+                  <span data-design-text-token="label-sm" class="pointer-events-none absolute end-gutter-sm text-label-sm text-on-surface-muted">g</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="gold-purity" data-design-text-token="label-lg" class="text-label-lg text-on-surface">Purity</label>
+                <select id="gold-purity" class="w-full min-h-[44px] rounded-input border border-outline bg-surface-card text-on-surface text-body-md px-gutter-sm py-gutter-sm focus:border-outline-focus focus:ring-2 focus:ring-outline-focus/20 focus:outline-none">
+                  <option value="24">24K</option>
+                  <option value="22" selected>22K</option>
+                  <option value="18">18K</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="silver-grams" data-design-text-token="label-lg" class="text-label-lg text-on-surface">Silver (grams)</label>
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Coins, bars, and silver jewellery</span>
+              <div class="relative flex items-center">
+                <input id="silver-grams" type="number" inputmode="decimal" min="0" step="0.1" value="200" class="w-full min-h-[44px] rounded-input border border-outline bg-surface-card text-on-surface text-body-md tabular-nums pe-8 ps-gutter-md py-gutter-sm focus:border-outline-focus focus:ring-2 focus:ring-outline-focus/20 focus:outline-none">
+                <span data-design-text-token="label-sm" class="pointer-events-none absolute end-gutter-md text-label-sm text-on-surface-muted">g</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="business-stock" data-design-text-token="label-lg" class="text-label-lg text-on-surface">Business stock / resale plots (₹)</label>
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Market value of goods or resale plots</span>
+              <div class="relative flex items-center">
+                <input id="business-stock" type="number" inputmode="decimal" min="0" value="125000" class="w-full min-h-[44px] rounded-input border border-outline bg-surface-card text-on-surface text-body-md tabular-nums pe-10 ps-gutter-md py-gutter-sm focus:border-outline-focus focus:ring-2 focus:ring-outline-focus/20 focus:outline-none">
+                <span data-design-text-token="label-sm" class="pointer-events-none absolute end-gutter-md text-label-sm text-on-surface-muted">₹</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="receivables" data-design-text-token="label-lg" class="text-label-lg text-on-surface">Money others owe you (₹)</label>
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Loans given or expected receivables</span>
+              <div class="relative flex items-center">
+                <input id="receivables" type="number" inputmode="decimal" min="0" value="36000" class="w-full min-h-[44px] rounded-input border border-outline bg-surface-card text-on-surface text-body-md tabular-nums pe-10 ps-gutter-md py-gutter-sm focus:border-outline-focus focus:ring-2 focus:ring-outline-focus/20 focus:outline-none">
+                <span data-design-text-token="label-sm" class="pointer-events-none absolute end-gutter-md text-label-sm text-on-surface-muted">₹</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: What you owe -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-outline rounded-card p-gutter-md flex flex-col gap-gutter-md">
+          <header class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">What you owe</h2>
+            <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Immediate obligations due this year.</p>
+          </header>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="debts-due" data-design-text-token="label-lg" class="text-label-lg text-on-surface">
+              Debts due now (loans, bills, current-year plot/committee installments, ₹)
+            </label>
+            <div class="relative flex items-center">
+              <input id="debts-due" type="number" inputmode="decimal" min="0" value="100000" class="w-full min-h-[44px] rounded-input border border-outline bg-surface-card text-on-surface text-body-md tabular-nums pe-10 ps-gutter-md py-gutter-sm focus:border-outline-focus focus:ring-2 focus:ring-outline-focus/20 focus:outline-none">
+              <span data-design-text-token="label-sm" class="pointer-events-none absolute end-gutter-md text-label-sm text-on-surface-muted">₹</span>
+            </div>
+          </div>
+
+          <footer class="flex items-center justify-between gap-gutter-sm">
+            <button id="clear-all-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-[40px] rounded-input bg-surface-card text-on-surface border border-outline font-label hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline-focus transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="text-label-lg">Clear all</span>
+            </button>
+          </footer>
+        </article>
+
+        <footer class="px-gutter-xs pb-gutter-md flex flex-col gap-gutter-xs">
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Limit used: value of 612.36 g of silver.</p>
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Follows Hanafi rules. Covers cash, gold, silver, business stock and debts.</p>
+        </footer>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const NISAB_SILVER_GRAMS = 612.36;
+      const ZAKAT_RATE = 0.025;
+      const inputs = {
+        goldPrice: document.getElementById('gold-price'),
+        silverPrice: document.getElementById('silver-price'),
+        cash: document.getElementById('cash-balance'),
+        goldGrams: document.getElementById('gold-grams'),
+        goldPurity: document.getElementById('gold-purity'),
+        silverGrams: document.getElementById('silver-grams'),
+        businessStock: document.getElementById('business-stock'),
+        receivables: document.getElementById('receivables'),
+        debts: document.getElementById('debts-due')
+      };
+      const outputs = {
+        zakatDue: document.getElementById('zakat-due-amount'),
+        totalAssets: document.getElementById('summary-total-assets'),
+        debts: document.getElementById('summary-debts'),
+        netWealth: document.getElementById('summary-net-wealth'),
+        nisab: document.getElementById('summary-nisab')
+      };
+      function formatINR(v) { return '₹' + Math.round(Math.max(0, v)).toLocaleString('en-IN'); }
+      function num(el) { const v = parseFloat(el.value); return Number.isFinite(v) && v > 0 ? v : 0; }
+      function recalculate() {
+        const goldRate = num(inputs.goldPrice);
+        const silverRate = num(inputs.silverPrice);
+        const purityFactor = (parseFloat(inputs.goldPurity.value) || 22) / 24;
+        const totalAssets = num(inputs.cash) + num(inputs.goldGrams) * goldRate * purityFactor + num(inputs.silverGrams) * silverRate + num(inputs.businessStock) + num(inputs.receivables);
+        const totalDebts = num(inputs.debts);
+        const netWealth = Math.max(0, totalAssets - totalDebts);
+        const nisab = NISAB_SILVER_GRAMS * silverRate;
+        const zakatDue = netWealth >= nisab && nisab > 0 ? netWealth * ZAKAT_RATE : 0;
+        outputs.totalAssets.textContent = formatINR(totalAssets);
+        outputs.debts.textContent = formatINR(totalDebts);
+        outputs.netWealth.textContent = formatINR(netWealth);
+        outputs.nisab.textContent = formatINR(nisab);
+        outputs.zakatDue.textContent = formatINR(zakatDue);
+      }
+      Object.values(inputs).forEach(function (el) { el.addEventListener('input', recalculate); el.addEventListener('change', recalculate); });
+      document.getElementById('clear-all-btn').addEventListener('click', function () {
+        inputs.cash.value = ''; inputs.goldGrams.value = ''; inputs.silverGrams.value = ''; inputs.businessStock.value = ''; inputs.receivables.value = ''; inputs.debts.value = '';
+        recalculate();
+      });
+      const largerBtn = document.getElementById('larger-text-toggle');
+      largerBtn.addEventListener('click', function () {
+        const next = largerBtn.getAttribute('aria-pressed') !== 'true';
+        largerBtn.setAttribute('aria-pressed', String(next));
+        document.documentElement.classList.toggle('larger-text', next);
+      });
+      document.getElementById('language-select').addEventListener('change', function (e) {
+        document.documentElement.setAttribute('dir', e.target.value === 'ur' ? 'rtl' : 'ltr');
+      });
+      recalculate();
+    })();
+  </script>
+
+
+</body></html>

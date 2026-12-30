@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "Feedback": {
+      "title": "Feedback",
+      "description": "User rating and comment submitted from the Feedback tab.",
+      "type": "object",
+      "properties": {
+        "rating": {
+          "type": "integer",
+          "description": "Star rating from 1 to 5."
+        },
+        "comment": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Feedback comment text."
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Optional display name entered by the reviewer."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "hi", "ur", "bn", "te", "mr", "ta", "gu", "kn", "ml"],
+          "description": "Active app language code when feedback was submitted."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when feedback was created."
+        }
+      },
+      "required": ["rating", "comment", "language", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/feedback/{feedbackId}": {
+      "schema": {
+        "$ref": "#/entities/Feedback"
+      },
+      "description": "Public append-only feedback entries containing star ratings, comments, optional display names, language code, and server creation timestamp."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Zakath Calculator",
+  "description": "Work out your zakat simply, following Hanafi rules, with multi-currency and multi-language support, dark mode, common Zakath questions, and feedback.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

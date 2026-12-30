@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isSupportedLanguage(lang) {
+      return lang in ['en', 'hi', 'ur', 'bn', 'te', 'mr', 'ta', 'gu', 'kn', 'ml'];
+    }
+
+    function isValidFeedback(data) {
+      return data.keys().hasAll(['rating', 'comment', 'language', 'createdAt'])
+        && data.keys().hasOnly(['rating', 'comment', 'name', 'language', 'createdAt'])
+        && data.rating is int
+        && data.rating >= 1
+        && data.rating <= 5
+        && data.comment is string
+        && data.comment.size() <= 1000
+        && (!('name' in data) || (data.name is string && data.name.size() <= 80))
+        && data.language is string
+        && data.language.size() == 2
+        && isSupportedLanguage(data.language)
+        && data.createdAt == request.time;
+    }
+
+    // Public append-only feedback collection (no PII stored).
+    // List queries are bounded to <= 25 documents to protect quota.
+    match /feedback/{feedbackId} {
+      allow get: if isValidId(feedbackId);
+      allow list: if request.query.limit != null
+        && request.query.limit <= 25;
+      allow create: if isValidId(feedbackId)
+        && isValidFeedback(incoming());
+      allow update, delete: if false;
+    }
+  }
+}
